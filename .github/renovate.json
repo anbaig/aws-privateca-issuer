@@ -106,6 +106,7 @@
     "automerge": false
   },
   "schedule": ["at any time"],
+  "forkProcessing": "enabled",
   "timezone": "America/New_York"
 }
 
