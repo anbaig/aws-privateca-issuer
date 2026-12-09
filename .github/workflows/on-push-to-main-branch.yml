@@ -17,7 +17,7 @@ jobs:
       version: ${{ steps.describe.outputs.version }}
     steps:
     - name: Check out code
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Describe commit
@@ -48,7 +48,7 @@ jobs:
       tag: ${{ steps.changes.outputs.shipped == 'true' && steps.semantic.outputs.new_release_git_tag || '' }}
     steps:
     - name: Check out code
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Dry run release to determine the next version
@@ -80,7 +80,7 @@ jobs:
       patch: ${{ steps.semantic.outputs.new_release_patch_version }}
     steps:
     - name: Check out code
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Tag and create GitHub release
@@ -124,7 +124,7 @@ jobs:
     permissions: {}
     steps:
     - name: Announce release in Slack
-      uses: slackapi/slack-github-action@45a88b9581bfab2566dc881e2cd66d334e621e2c # v3.0.3
+      uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
       with:
         webhook: ${{ secrets.SLACK_RELEASE_WEBHOOK_URL }}
         webhook-type: incoming-webhook
